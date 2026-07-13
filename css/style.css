@@ -81,19 +81,52 @@ img { display: block; max-width: 100%; }
   gap: 40px;
 }
 
-/* Logo */
+/* Logo lockup */
 .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: opacity var(--duration) var(--ease),
+              transform var(--duration) var(--ease);
+}
+
+.nav-logo:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* Logo image — circular crop, contained within navbar height */
+.nav-logo-img {
+  height: 44px;
+  width: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--clr-brand);
+  background: var(--clr-cream);
+  flex-shrink: 0;
+  transition: box-shadow var(--duration) var(--ease);
+}
+
+.nav-logo:hover .nav-logo-img {
+  box-shadow: 0 0 0 3px rgba(124, 74, 45, 0.25);
+}
+
+/* Logo text */
+.nav-logo-text {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--clr-brand-dark);
   letter-spacing: 0.01em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: color var(--duration) var(--ease);
+  line-height: 1.2;
 }
 
-.nav-logo:hover { color: var(--clr-brand); }
+.nav-logo-text em {
+  font-style: italic;
+  color: var(--clr-brand);
+}
 
 /* Nav Links */
 .nav-links {
